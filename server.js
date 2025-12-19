@@ -8,7 +8,12 @@ const app = express();
 const PORT = 3000;
 const JWT_SECRET = 'PROINCOR_SECRET_2025'; // ¡Cámbiala en producción!
 
-app.use(cors());
+const corsOptions = {
+  origin: 'https://proincorp.com.pe',
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+app.use(cors(corsOptions));
 app.use(bodyParser.json());
 app.use(express.static('public'));
 
